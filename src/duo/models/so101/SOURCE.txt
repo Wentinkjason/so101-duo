@@ -1,0 +1,8 @@
+The SO-101 arm as its makers describe it: TheRobotStudio, https://github.com/TheRobotStudio/SO-ARM100, folder Simulation/SO101,
+taken in December 2026. Apache License 2.0, see LICENSE beside this file.
+
+    so101_new_calib.urdf    every joint's zero in the middle of its range. duo.kinematics is this chain, solved by hand
+    so101_new_calib.xml     the same arm for MuJoCo, with masses and motors. duo.sim builds its world from it
+    assets/*.stl            the printed parts and the servos
+
+Nothing in these files was changed.

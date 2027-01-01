@@ -1,0 +1,8 @@
+# Text is stored and checked out with plain line feeds, on every system.
+* text=auto eol=lf
+*.stl binary
+*.jpg binary
+*.png binary
+*.gif binary
+*.npy binary
+*.npz binary

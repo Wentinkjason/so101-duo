@@ -1,0 +1,16 @@
+so101-duo
+Copyright 2026 the so101-duo authors
+
+Licensed under the Apache License, Version 2.0. It contains work by others under the same licence:
+
+The model of the SO-101 arm (src/duo/models/so101: URDF, MJCF and STL files)
+    by TheRobotStudio, https://github.com/TheRobotStudio/SO-ARM100, folder Simulation/SO101.
+    The files are unchanged. What the simulator does differently (jaws cut into boxes, two arms in one world) happens
+    in src/duo/sim when the model is loaded. The constants in src/duo/kinematics.py are read off the URDF.
+
+The motor parameters in that model
+    were adapted by its makers from the Open Duck Mini project, https://github.com/apirrone/Open_Duck_Mini.
+
+Servo register addresses, sign bits and settings in src/duo/bus.py
+    from LeRobot 0.4.4, https://github.com/huggingface/lerobot,
+    Copyright 2024 The Hugging Face team.

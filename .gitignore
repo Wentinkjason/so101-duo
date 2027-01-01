@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+notes/
+duo.toml
+*.npz
+*.mp4

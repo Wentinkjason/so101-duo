@@ -1,0 +1,101 @@
+# One desk. `duo new` begins with this: go through it once and change whatever isn't true of yours.
+#
+# Lengths in mm, angles in degrees, places in the desk's frame: x to the right as the arms look out, z toward the arms, the
+# origin 30.4 mm in front of the left arm's pan axle (drawn in docs/DESIGN.md). Nothing in here has to be tuned by hand: what
+# `duo calibrate` measures goes into duo.measured.toml beside this file, and counts where both have a number. duo/config.py
+# lists what that is; before anything is measured, both arms are taken for SO-101s as they come.
+
+runs = "runs"                       # the folder for records, pictures and the state of the arms, from this file's own folder
+
+[board]
+serial = "0000000000"               # the servo board's USB serial number; `duo ports` prints it
+# port = "COM8"                     # or its name, but names move about
+baud = 1000000
+
+[camera]
+source = 0                          # the number of a webcam, or an address that answers with one picture
+search = [690, 180, 1720, 910]      # the part of the picture the desk is in: left, top, right, bottom, pixels
+dark = 40                           # mean brightness (0 to 255) below which nothing may move
+lamps = [[-0.36, 1.6], [2.3, 0.6]]  # where each lamp throws a shadow: mm right and toward the arms, for every mm of height
+
+[desk]
+outline = [[-225, -458], [668, -458], [668, 150], [-225, 150]]
+reach = [110, 268]                  # nearest and farthest from an arm's pan axle that a thing may be set down
+
+# What no hand may touch, and nobody else has to be told: every command goes round it, the calibrations as well, and nothing that stands in
+# there is taken. Once for each thing. When the picture shows bare desk where one should stand, every look says so.
+[[desk.fixed]]                      # `round = true` for a cylinder (long = its diameter)
+name = "a lamp's foot"
+x = 560
+z = 60
+yaw = 0
+long = 90
+wide = 90
+foot = 0
+high = 400
+round = true
+
+[desk.wheel]                        # only if there is a turning holder on the desk; where it stands is read from its marker
+tag = 24
+tag_size = 30
+radius = 102.5
+high = 13
+pockets = 6
+pocket_at = 67                      # from its middle to a pocket's middle
+pocket_wall = 29.8                  # how high a pocket's wall is over the desk
+
+[arms.left]
+ids = [1, 2, 3, 4, 5, 6]            # servo numbers: pan, lift, elbow, wrist, roll, jaws
+base = { x = 0.0, z = 0.0, y = 2.4, turn = 0.0 }        # y = 2.4: it stands flat on the desk
+pan = [-87, 83]                     # never turned further than this, whatever its stops allow
+
+[arms.right]
+ids = [7, 8, 9, 10, 11, 12]
+base = { x = 288.5, z = 0.0, y = 2.4, turn = 0.0 }      # a first guess: `duo calibrate hand` finds it properly
+pan = [-87, 83]
+
+[jaws]
+full_squeeze = 450                  # counts past a block's width for a squeeze of 1.0
+
+# What the blocks are like. size = long, wide, thick; a disc: diameter, diameter, height
+[kinds.log]
+size = [75, 25, 15]
+grams = 17
+
+[kinds.cube]
+size = [40, 40, 40]
+grams = 21.2
+tag = 10
+count = 2
+
+[kinds.small]
+size = [30, 30, 30]
+grams = 8.9
+tag = 11
+count = 1
+
+[kinds.tall]
+size = [60, 30, 30]
+grams = 18.5
+tag = 12
+count = 1
+
+[kinds.slab]
+size = [50, 50, 15]
+grams = 15.0
+tag = 13
+count = 1
+squeeze = 0.38                      # thin and slick: at full squeeze it shoots out of the jaws
+
+[kinds.round]
+size = [40, 40, 30]
+grams = 12.8
+round = true
+tag = 14
+count = 1
+
+# Where `duo tidy` puts things that have a home of their own. Everything else goes in rows at the back.
+[places.cube]
+x = -150
+z = -200
+yaw = 0
